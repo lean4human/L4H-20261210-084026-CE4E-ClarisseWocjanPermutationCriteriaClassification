@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084026-CE4E-ClarisseWocjanPermutationCriteriaClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $r\\ge 1$ and $d\\ge 2$, and every $\\sigma,\\mu\\in S_{2r}$, is equality of the trace norms\n$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{for every density operator }\\rho\n$$\nequivalent to\n$$\nR_\\mu\\in\\{R_\\sigma,\\ R_\\sigma^c,\\ J(R_\\sigma),\\ J(R_\\sigma)^c\\}?\n$$",
+          "title": "Clarisse–Wocjan’s trace-norm classification conjecture for permutation separability criteria",
+          "value": "The classification determines exactly when two index permutations give the same trace-norm function on all density operators. It also makes the orbit bound in Theorem 3 exact for Definition 1."
+        },
+        "zh": {
+          "statement": "对任意整数 $r\\ge 1$、$d\\ge 2$ 以及任意 $\\sigma,\\mu\\in S_{2r}$，以下两个条件是否等价？\n$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{对每个密度算子 }\\rho\\text{ 都成立}\n$$\n与\n$$\nR_\\mu\\in\\{R_\\sigma,\\ R_\\sigma^c,\\ J(R_\\sigma),\\ J(R_\\sigma)^c\\}.\n$$",
+          "title": "Clarisse–Wocjan 置换可分性判据的迹范数分类猜想",
+          "value": "该分类判定任意两个指标置换何时在所有密度算子上给出同一个迹范数函数，并把定理 3 的轨道上界变成定义 1 下的精确类数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lieven Clarisse",
+          "Pawel Wocjan"
+        ],
+        "locator": "arXiv:quant-ph/0504160v2, §V, p. 6, “It is unlikely that there are more dependences in the criteria from Theorem 3.” See Definition 1, §II, p. 2, and Theorem 3, §III, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Wocjan and Horodecki’s characterization of combinatorially dependent criteria is recalled in Theorem 1. Clarisse and Wocjan’s Theorem 3 establishes dependence under the additional global input exchange and counts the resulting orbits. Section V reports numerical checks through eight parties. The fixed TrureTuring declaration ClarisseWocjanClassification.result proves the converse as well, for all r ≥ 1 and d ≥ 2.",
+        "revision": "0a63a40e10d98cbfe812117945b263d9822b5103",
+        "sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755"
+      },
+      "state": "preparing",
+      "target_digest": "71e7f3ee2158fa1483cd611c7f0a9e469641286a6e9cb00f3e11a04867287804"
+    }
+  }
 }
