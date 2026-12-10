@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $r\\ge 1$ and $d\\ge 2$, and every $\\sigma,\\mu\\in S_{2r}$, is equality of the trace norms",
+      "id": "parameters-and-permutations",
+      "lean_fragment": "  ∀ (r d : ℕ), 1 ≤ r → 2 ≤ d → ∀ (σ μ : Equiv.Perm (Fin (2 * r))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $r$ parties have common local dimension $d$, with state space $H=(\\mathbb{C}^d)^{\\otimes r}$.",
+      "id": "tensor-product-basis",
+      "lean_fragment": "abbrev ClarisseWocjanCriterion.Index (r d : ℕ) := Fin r → Fin d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density operator on $H$ is a positive semidefinite complex matrix of trace one.",
+      "id": "density-domain",
+      "lean_fragment": "def ClarisseWocjanCriterion.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $r$ parties have common local dimension $d$, with state space $H=(\\mathbb{C}^d)^{\\otimes r}$. A density operator on $H$ is a positive semidefinite complex matrix of trace one. In the product basis, interleave the row and column indices of party $k$ at positions $2k-1$ and $2k$. Each $i_j$ ranges from $1$ to $d$. For a matrix $A$ on $H$ and a permutation $\\sigma$ of $\\{1,\\ldots,2r\\}$, use the paper's convention\n$$\n[\\Lambda_\\sigma(A)]_{i_1 i_2,\\ldots,i_{2r-1} i_{2r}}\n=A_{i_{\\sigma(1)} i_{\\sigma(2)},\\ldots,i_{\\sigma(2r-1)} i_{\\sigma(2r)}}.\n$$",
+      "id": "entry-rearrangement",
+      "lean_fragment": "def ClarisseWocjanCriterion.permute {r d : ℕ} (σ : Equiv.Perm (Fin (2 * r)))\n    (A : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ) :\n    Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ :=\n  fun a b => ClarisseWocjanCriterion.entry A\n    (fun p => ClarisseWocjanCriterion.merge a b (σ p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm is $\\|A\\|_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def ClarisseWocjanCriterion.traceNorm {m n : Type*} [Fintype m] [Fintype n]\n    (A : Matrix m n ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_\\sigma=\\{p\\in\\{1,\\ldots,2r\\}\\mid \\sigma(p)\\text{ is odd}\\}$.",
+      "id": "row-position-preimage",
+      "lean_fragment": "def ClarisseWocjanCriterion.rowSet {r : ℕ} (σ : Equiv.Perm (Fin (2 * r))) :\n    Finset (Fin (2 * r)) :=\n  univ.filter (fun p => (σ p).val % 2 = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The permutation $J$ swaps $2k-1$ with $2k$ simultaneously for every $k$. For a position set $R$, write $J(R)$ for its image and $R^c$ for its complement within $\\{1,\\ldots,2r\\}$.",
+      "id": "global-exchange-and-complement",
+      "lean_fragment": "def ClarisseWocjanCriterion.J (r : ℕ) : Equiv.Perm (Fin (2 * r)) :=\n  Function.Involutive.toPerm (fun p =>\n    if p.val % 2 = 0 then ClarisseWocjanCriterion.braPos (ClarisseWocjanCriterion.party p)\n    else ClarisseWocjanCriterion.ketPos (ClarisseWocjanCriterion.party p)) (by\n      intro p\n      dsimp only\n      split_ifs <;> apply Fin.ext <;>\n        dsimp [ClarisseWocjanCriterion.braPos, ClarisseWocjanCriterion.ketPos,\n          ClarisseWocjanCriterion.party] at * <;> omega)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{for every density operator }\\rho\n$$",
+      "id": "definition-one-dependence",
+      "lean_fragment": "    (∀ ρ : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ,\n      ClarisseWocjanCriterion.IsDensity ρ →\n      ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute σ ρ) =\n        ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute μ ρ)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $r\\ge 1$ and $d\\ge 2$, and every $\\sigma,\\mu\\in S_{2r}$, is equality of the trace norms\n$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{for every density operator }\\rho\n$$\nequivalent to\n$$\nR_\\mu\\in\\{R_\\sigma,\\ R_\\sigma^c,\\ J(R_\\sigma),\\ J(R_\\sigma)^c\\}?\n$$",
+      "id": "exact-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (r d : ℕ), 1 ≤ r → 2 ≤ d → ∀ (σ μ : Equiv.Perm (Fin (2 * r))),\n    (∀ ρ : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ,\n      ClarisseWocjanCriterion.IsDensity ρ →\n      ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute σ ρ) =\n        ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute μ ρ)) ↔\n    ClarisseWocjanCriterion.rowSet μ = ClarisseWocjanCriterion.rowSet σ ∨\n      ClarisseWocjanCriterion.rowSet μ = (ClarisseWocjanCriterion.rowSet σ)ᶜ ∨\n      ClarisseWocjanCriterion.rowSet μ =\n        (ClarisseWocjanCriterion.rowSet σ).map (ClarisseWocjanCriterion.J r).toEmbedding ∨\n      ClarisseWocjanCriterion.rowSet μ =\n        ((ClarisseWocjanCriterion.rowSet σ).map (ClarisseWocjanCriterion.J r).toEmbedding)ᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a63a40e10d98cbfe812117945b263d9822b5103",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes equality of these norm functions by the four possible transforms of the row-position set. The converse makes the orbit count in Theorem 3 exact for Definition 1.",
+      "credit": "Clarisse and Wocjan pose the conjecture in Section V of their 2005 preprint and prove the additional input-transpose symmetry in Theorem 3. Wocjan and Horodecki supply the arbitrary-operator classification recalled in Theorem 1. TrureTuring’s pinned declaration proves both directions.",
+      "motivation": "Permutation separability tests rearrange a density matrix before taking its trace norm. Theorem 3 gives symmetries that force two tests to return the same norm on every state.",
+      "statement": "For every pair of integers $r\\ge 1$ and $d\\ge 2$, and every $\\sigma,\\mu\\in S_{2r}$, is equality of the trace norms\n$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{for every density operator }\\rho\n$$\nequivalent to\n$$\nR_\\mu\\in\\{R_\\sigma,\\ R_\\sigma^c,\\ J(R_\\sigma),\\ J(R_\\sigma)^c\\}?\n$$",
+      "title": "Clarisse–Wocjan’s trace-norm classification conjecture for permutation separability criteria"
+    },
+    "zh": {
+      "contribution": "该目标用行位置集的四种变换刻画两个迹范数函数何时相等。其中的逆向蕴含使定理 3 的轨道计数成为定义 1 下的精确类数。",
+      "credit": "Clarisse 和 Wocjan 在 2005 年预印本第 V 节提出猜想，并在定理 3 证明输入端整体转置给出的依赖关系。定理 1 回顾 Wocjan 和 Horodecki 对任意算子的分类。TrureTuring 的固定声明证明了充要条件。",
+      "motivation": "置换可分性判据先重排密度矩阵的指标，再计算迹范数。定理 3 给出了会使两种判据在所有状态上得到同一范数的对称变换。",
+      "statement": "对任意整数 $r\\ge 1$、$d\\ge 2$ 以及任意 $\\sigma,\\mu\\in S_{2r}$，以下两个条件是否等价？\n$$\n\\|\\Lambda_\\sigma(\\rho)\\|_1=\\|\\Lambda_\\mu(\\rho)\\|_1\n\\qquad\\text{对每个密度算子 }\\rho\\text{ 都成立}\n$$\n与\n$$\nR_\\mu\\in\\{R_\\sigma,\\ R_\\sigma^c,\\ J(R_\\sigma),\\ J(R_\\sigma)^c\\}.\n$$",
+      "title": "Clarisse–Wocjan 置换可分性判据的迹范数分类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084026-CE4E-ClarisseWocjanPermutationCriteriaClassification",
+  "review_scope": {
+    "boundary_cases": "The bounds include r = 1 and d = 2. The four listed transforms may repeat, and singular density matrices are included. At d = 1 all matrix rearrangements are trivial, so the nontrivial common-dimension formulation starts at two.",
+    "correspondence": {
+      "conclusion": "Universal trace-norm equality holds if and only if the second row set is the first, its complement, its J-image, or the complement of its J-image.",
+      "correspondence": "Subtracting one from each paper position sends row positions to even Fin values. Theorem 1 accounts for row and column reindexing together with output transpose, represented by row-set equality up to complement. Theorem 3 adds input transpose by J. Section V asks whether these generate all dependences.",
+      "definitions": "The state space is the common-dimension product space. The target uses the corresponding product-basis labels, the explicit interleaved entry formula from Section II, the matrix trace norm, and the row-set preimage of row slots.",
+      "hypotheses": "There is a positive integral number of parties with one local dimension at least two. Both permutations range over all interleaved slots and test matrices are positive semidefinite with trace exactly one.",
+      "reviewer": "site-review-H-DoUgR1fgldaid5Di39aPUbDdRqYAWEm479kVrrR1g",
+      "scope": "The target concerns the dependence relation of Definition 1. True independence of detected-state sets is a further conjecture in the abstract and the closing paragraph of Section V.",
+      "source_statement": "In arXiv:quant-ph/0504160v2, the first paragraph of Section V, p. 6, conjectures that Theorem 3 has removed all further dependences. Definition 1 and Eq. (1), p. 2, specify dependence."
+    },
+    "dependencies": "The frozen target imports Mathlib for the finite matrix, positive semidefinite, square-root and permutation operations. Its definitions give all extra ingredients explicitly.",
+    "domains": "Lean uses finite complex matrices indexed by Fin r → Fin d on both axes. A permutation acts on Fin (2 * r), and position sets are finite subsets of that type.",
+    "nonvacuity": "Coordinate projectors supply density operators for all allowed sizes. Equal permutations give a related pair, and for two parties identity and realignment provide row sets in different orbits.",
+    "preparer": "site-publication-0a63a40e10d98cbfe812117945b263d9822b5103",
+    "reviewer": "site-review-H-DoUgR1fgldaid5Di39aPUbDdRqYAWEm479kVrrR1g",
+    "source_sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755",
+    "target_digest": "71e7f3ee2158fa1483cd611c7f0a9e469641286a6e9cb00f3e11a04867287804"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lieven Clarisse",
+      "Pawel Wocjan"
+    ],
+    "locator": "arXiv:quant-ph/0504160v2, §V, p. 6, “It is unlikely that there are more dependences in the criteria from Theorem 3.” See Definition 1, §II, p. 2, and Theorem 3, §III, pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Wocjan and Horodecki’s characterization of combinatorially dependent criteria is recalled in Theorem 1. Clarisse and Wocjan’s Theorem 3 establishes dependence under the additional global input exchange and counts the resulting orbits. Section V reports numerical checks through eight parties. The fixed TrureTuring declaration ClarisseWocjanClassification.result proves the converse as well, for all r ≥ 1 and d ≥ 2.",
+    "revision": "0a63a40e10d98cbfe812117945b263d9822b5103",
+    "sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755"
+  },
+  "source_digest": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755",
+  "sources": {
+    "README.md": {
+      "sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped ComplexOrder MatrixOrder\n\nabbrev ClarisseWocjanCriterion.Index (r d : ℕ) := Fin r → Fin d\n\ndef ClarisseWocjanCriterion.ketPos {r : ℕ} (k : Fin r) : Fin (2 * r) :=\n  ⟨2 * k.val, by omega⟩\n\ndef ClarisseWocjanCriterion.braPos {r : ℕ} (k : Fin r) : Fin (2 * r) :=\n  ⟨2 * k.val + 1, by omega⟩\n\ndef ClarisseWocjanCriterion.party {r : ℕ} (p : Fin (2 * r)) : Fin r :=\n  ⟨p.val / 2, by omega⟩\n\ndef ClarisseWocjanCriterion.merge {r d : ℕ}\n    (a b : ClarisseWocjanCriterion.Index r d) (p : Fin (2 * r)) : Fin d :=\n  if p.val % 2 = 0 then a (ClarisseWocjanCriterion.party p)\n  else b (ClarisseWocjanCriterion.party p)\n\ndef ClarisseWocjanCriterion.entry {r d : ℕ}\n    (A : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ)\n    (i : Fin (2 * r) → Fin d) : ℂ :=\n  A (fun k => i (ClarisseWocjanCriterion.ketPos k))\n    (fun k => i (ClarisseWocjanCriterion.braPos k))\n\ndef ClarisseWocjanCriterion.permute {r d : ℕ} (σ : Equiv.Perm (Fin (2 * r)))\n    (A : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ) :\n    Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ :=\n  fun a b => ClarisseWocjanCriterion.entry A\n    (fun p => ClarisseWocjanCriterion.merge a b (σ p))\n\nopen Classical in\nnoncomputable def ClarisseWocjanCriterion.traceNorm {m n : Type*} [Fintype m] [Fintype n]\n    (A : Matrix m n ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\ndef ClarisseWocjanCriterion.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\n-- Preimage of the zero-based even positions.\ndef ClarisseWocjanCriterion.rowSet {r : ℕ} (σ : Equiv.Perm (Fin (2 * r))) :\n    Finset (Fin (2 * r)) :=\n  univ.filter (fun p => (σ p).val % 2 = 0)\n\n-- Exchange the ket and bra positions of every factor at once.\ndef ClarisseWocjanCriterion.J (r : ℕ) : Equiv.Perm (Fin (2 * r)) :=\n  Function.Involutive.toPerm (fun p =>\n    if p.val % 2 = 0 then ClarisseWocjanCriterion.braPos (ClarisseWocjanCriterion.party p)\n    else ClarisseWocjanCriterion.ketPos (ClarisseWocjanCriterion.party p)) (by\n      intro p\n      dsimp only\n      split_ifs <;> apply Fin.ext <;>\n        dsimp [ClarisseWocjanCriterion.braPos, ClarisseWocjanCriterion.ketPos,\n          ClarisseWocjanCriterion.party] at * <;> omega)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r d : ℕ), 1 ≤ r → 2 ≤ d → ∀ (σ μ : Equiv.Perm (Fin (2 * r))),\n    (∀ ρ : Matrix (ClarisseWocjanCriterion.Index r d) (ClarisseWocjanCriterion.Index r d) ℂ,\n      ClarisseWocjanCriterion.IsDensity ρ →\n      ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute σ ρ) =\n        ClarisseWocjanCriterion.traceNorm (ClarisseWocjanCriterion.permute μ ρ)) ↔\n    ClarisseWocjanCriterion.rowSet μ = ClarisseWocjanCriterion.rowSet σ ∨\n      ClarisseWocjanCriterion.rowSet μ = (ClarisseWocjanCriterion.rowSet σ)ᶜ ∨\n      ClarisseWocjanCriterion.rowSet μ =\n        (ClarisseWocjanCriterion.rowSet σ).map (ClarisseWocjanCriterion.J r).toEmbedding ∨\n      ClarisseWocjanCriterion.rowSet μ =\n        ((ClarisseWocjanCriterion.rowSet σ).map (ClarisseWocjanCriterion.J r).toEmbedding)ᶜ\n",
+    "state": "preparing",
+    "target_digest": "71e7f3ee2158fa1483cd611c7f0a9e469641286a6e9cb00f3e11a04867287804"
+  },
+  "target_id": "proposition"
+}

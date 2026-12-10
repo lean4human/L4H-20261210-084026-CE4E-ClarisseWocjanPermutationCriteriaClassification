@@ -24,6 +24,30 @@
           "value": "该分类判定任意两个指标置换何时在所有密度算子上给出同一个迹范数函数，并把定理 3 的轨道上界变成定义 1 下的精确类数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include r = 1 and d = 2. The four listed transforms may repeat, and singular density matrices are included. At d = 1 all matrix rearrangements are trivial, so the nontrivial common-dimension formulation starts at two.",
+        "correspondence": {
+          "conclusion": "Universal trace-norm equality holds if and only if the second row set is the first, its complement, its J-image, or the complement of its J-image.",
+          "correspondence": "Subtracting one from each paper position sends row positions to even Fin values. Theorem 1 accounts for row and column reindexing together with output transpose, represented by row-set equality up to complement. Theorem 3 adds input transpose by J. Section V asks whether these generate all dependences.",
+          "definitions": "The state space is the common-dimension product space. The target uses the corresponding product-basis labels, the explicit interleaved entry formula from Section II, the matrix trace norm, and the row-set preimage of row slots.",
+          "hypotheses": "There is a positive integral number of parties with one local dimension at least two. Both permutations range over all interleaved slots and test matrices are positive semidefinite with trace exactly one.",
+          "reviewer": "site-review-H-DoUgR1fgldaid5Di39aPUbDdRqYAWEm479kVrrR1g",
+          "scope": "The target concerns the dependence relation of Definition 1. True independence of detected-state sets is a further conjecture in the abstract and the closing paragraph of Section V.",
+          "source_statement": "In arXiv:quant-ph/0504160v2, the first paragraph of Section V, p. 6, conjectures that Theorem 3 has removed all further dependences. Definition 1 and Eq. (1), p. 2, specify dependence."
+        },
+        "dependencies": "The frozen target imports Mathlib for the finite matrix, positive semidefinite, square-root and permutation operations. Its definitions give all extra ingredients explicitly.",
+        "domains": "Lean uses finite complex matrices indexed by Fin r → Fin d on both axes. A permutation acts on Fin (2 * r), and position sets are finite subsets of that type.",
+        "evidence": {
+          "audit_sha256": "872020718542aafa2e3ac42aedf6c1208528f03a182ae7bf6c5176977451dda1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26830a8b135dfd4d66a587496eb5d9c01d3b2fbe4b2219b9ca9eb8decb051416"
+        },
+        "nonvacuity": "Coordinate projectors supply density operators for all allowed sizes. Equal permutations give a related pair, and for two parties identity and realignment provide row sets in different orbits.",
+        "preparer": "site-publication-0a63a40e10d98cbfe812117945b263d9822b5103",
+        "reviewer": "site-review-H-DoUgR1fgldaid5Di39aPUbDdRqYAWEm479kVrrR1g",
+        "source_sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755",
+        "target_digest": "71e7f3ee2158fa1483cd611c7f0a9e469641286a6e9cb00f3e11a04867287804"
+      },
       "source": {
         "authors": [
           "Lieven Clarisse",
@@ -35,7 +59,7 @@
         "revision": "0a63a40e10d98cbfe812117945b263d9822b5103",
         "sha256": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71e7f3ee2158fa1483cd611c7f0a9e469641286a6e9cb00f3e11a04867287804"
     }
   }
