@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both r = 1 and d = 2 are included. The paper’s conjectural case is the general classification, with the small cases retained.",
+      "clause": "parameters-and-permutations",
+      "conclusion": "Every pair of permutations under these premises is assigned the same biconditional, with neither permutation fixed in advance.",
+      "definitions": "The symmetric group on one-based positions 1 through 2r corresponds to all bijections of the zero-based type Fin (2 * r).",
+      "dependencies": "The encoding uses the Mathlib finite permutation type and the explicit premises at the front of wishpool_target_prop.",
+      "hypotheses": "The bounds 1 ≤ r and 2 ≤ d are explicit premises of the universal proposition. All local factors share the same d.",
+      "nonvacuity": "The minimum parameters r = 1 and d = 2 are permitted, and the identity supplies a permutation in every allowed instance.",
+      "quantifiers": "The proposition ranges over every natural r and d satisfying their lower bounds and every ordered pair of permutations for that r.",
+      "scope_and_credit": "Section II sets the common-dimension convention and defines the group. Theorem 3 and the discussion supply the scope of the classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 1 the label is a single local coordinate. At d = 2 every party has two available basis values.",
+      "clause": "tensor-product-basis",
+      "conclusion": "Lean matrices with these row and column types represent operators on the stated complex tensor-product space.",
+      "definitions": "The product-basis index type Fin r → Fin d labels the d^r tensor-product basis vectors used by both axes of the matrix.",
+      "dependencies": "The Index abbreviation and standard finite complex matrix type encode the product basis without additional structure or hypotheses.",
+      "hypotheses": "The common local dimension and the chosen product basis are precisely the setting of the expansion in Section II.",
+      "nonvacuity": "The constant zero function supplies a basis label for each permitted r and d and labels a rank-one coordinate state.",
+      "quantifiers": "For each permitted r and d, each basis label independently chooses one local basis coordinate for each of the r parties.",
+      "scope_and_credit": "Section II writes the product-basis expansion using r identical local dimensions and indices from 1 through d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density matrices, including rank-one projectors, are allowed. The zero matrix fails the trace requirement.",
+      "clause": "density-domain",
+      "conclusion": "The norm-equality condition is evaluated precisely on the matrices admitted by the density predicate.",
+      "definitions": "IsDensity conjoins positive semidefiniteness with exact equality of the complex trace to one.",
+      "dependencies": "Mathlib PosSemidef and Matrix.trace implement the two requirements directly for the finite complex matrices.",
+      "hypotheses": "The implication into norm equality uses both positivity and trace one. Positive definiteness is unnecessary.",
+      "nonvacuity": "A projector onto any single basis vector has positive semidefinite matrix and trace one for every permitted pair of sizes.",
+      "quantifiers": "For each allowed r and d the inner quantifier ranges over complex matrices on the full tensor-product space.",
+      "scope_and_credit": "Definition 1 in Section II calls for positive trace-one operators. The comparison on arbitrary operators belongs to Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction keeps the index order in the single-party case. The identity permutation reads every entry unchanged.",
+      "clause": "entry-rearrangement",
+      "conclusion": "The entry at an output tuple reads the input matrix at the tuple whose p-th coordinate is the output coordinate at σ(p).",
+      "definitions": "The merge function interleaves row and column slots, and entry splits that tuple into a row label and a column label.",
+      "dependencies": "Target.lean defines ketPos, braPos, party, merge and entry explicitly. The permutation selects merge a b at σ p.",
+      "hypotheses": "The index labels are zero-based in Lean, so the slot with paper label 2k−1 is represented by the even zero-based slot.",
+      "nonvacuity": "Each choice of row and column labels yields a tuple, and splitting that tuple at the alternating slots recovers the original labels.",
+      "quantifiers": "For each permutation and matrix the formula applies to every tuple of 2r local indices, each taking d allowed values.",
+      "scope_and_credit": "The displayed map Λσ in Section II uses the forward σ on the right-hand subscripts. This fixes the convention for the orbit comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values contribute zero. The definition also applies to rearranged matrices arising from singular states.",
+      "clause": "trace-norm",
+      "conclusion": "Section II uses the square root of AA†, which gives the same sum of singular values with multiplicities as the A†A expression.",
+      "definitions": "The trace norm is the trace of the positive square root of the Gram matrix A†A. Lean takes its real part.",
+      "dependencies": "Mathlib CFC.sqrt, matrix conjugate transpose, multiplication and trace implement the stated spectral expression.",
+      "hypotheses": "The Gram matrix is positive semidefinite for every A, regardless of whether the rearranged matrix is itself Hermitian.",
+      "nonvacuity": "For the single-coordinate projector and identity permutation the trace of the square root is one.",
+      "quantifiers": "The trace norm applies to every rearranged finite complex matrix for each state and each permutation in the comparison.",
+      "scope_and_credit": "The trace norm immediately preceding Definition 1 determines the norm on both sides of Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 1 the two singleton sets are complements. The filter remains meaningful at the smallest permitted r.",
+      "clause": "row-position-preimage",
+      "conclusion": "The finite set in Lean is the stated preimage of the row-index class, which preserves the argument order of the source formula.",
+      "definitions": "The filter tests the parity of σ(p). Odd one-based row labels turn into even zero-based values under the chosen indexing.",
+      "dependencies": "The target uses a filter of Finset.univ over Fin (2 * r). All subsequent complements use that same finite universe.",
+      "hypotheses": "The bijection σ has exactly r preimages of the r row slots, so both selected positions and their complements have size r.",
+      "nonvacuity": "The identity permutation selects exactly the odd one-based slots, yielding a concrete row set in every permitted instance.",
+      "quantifiers": "For each choice of σ, membership in the row set is tested for every position in the full universe of 2r slots.",
+      "scope_and_credit": "The interleaved expansion in Section II distinguishes row and column slots. Theorem 1 allows reindexings within each class and global exchange.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image and complement can coincide with other listed alternatives. The target uses a disjunction that permits smaller orbits.",
+      "clause": "global-exchange-and-complement",
+      "conclusion": "Applying J to a row set gives the input-transpose symmetry. Output transpose gives the complement, and composition gives the complemented image.",
+      "definitions": "J swaps each row slot with its paired column slot. The image is given by Finset.map, and complements are relative to all 2r positions.",
+      "dependencies": "Target.lean constructs J as an involutive permutation and uses its embedding for the finite-set image in the target.",
+      "hypotheses": "The two interleaved positions of each factor are present in the target type, so the simultaneous swap is an involution.",
+      "nonvacuity": "For the identity row set the J-image is exactly its complement, exhibiting the orbit-size degeneracy directly.",
+      "quantifiers": "The same J for a given r acts simultaneously on every paired slot and pointwise on any row-position set.",
+      "scope_and_credit": "The paper calls the simultaneous swap τ. Theorem 1 supplies output transpose and Theorem 3(i) adds input transpose on states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal equality includes mixed and pure states. It retains the normalization and includes operators on the positive-semidefinite boundary.",
+      "clause": "definition-one-dependence",
+      "conclusion": "The left side of the equivalence is equality at every admissible state, exactly the condition in Eq. (1).",
+      "definitions": "Dependence in Definition 1 is equality of the two trace-norm functions on density operators.",
+      "dependencies": "The left-hand side calls the same IsDensity, permute and traceNorm definitions for both permutations.",
+      "hypotheses": "Each comparison uses the same input state, common local dimension and product-basis index convention.",
+      "nonvacuity": "The density domain is inhabited by coordinate projectors, and any permutation compared with itself satisfies the equality.",
+      "quantifiers": "The inner universal quantifier is over every density operator of the indicated size after σ and μ have been fixed.",
+      "scope_and_credit": "Section II Definition 1 provides this exact comparison. Section IV uses detected-state sets for its distinct true-independence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The orbit may have fewer than four distinct sets. With one party all possible singleton row sets belong to the same orbit.",
+      "clause": "exact-classification",
+      "conclusion": "Theorem 3 gives the orbit-to-dependence implication. The proposed converse says every dependent pair lies in the same orbit.",
+      "definitions": "The four alternatives are the row set itself, its complement, its image under J and the complement of that image.",
+      "dependencies": "The goal uses only finite complex matrices, a finite-set complement, and the explicitly defined involution and operator transformations.",
+      "hypotheses": "Both directions use equal local dimension and positive trace-one test matrices. The proposition assumes no conjectural independence hypothesis.",
+      "nonvacuity": "Identity compared with itself witnesses the first disjunct. With two parties the identity and the (2,3) realignment have row sets in different orbits.",
+      "quantifiers": "For every admissible pair of sizes and all ordered pairs of permutations, one biconditional compares universal dependence with the orbit test.",
+      "scope_and_credit": "Clarisse and Wocjan pose the converse in the first Discussion paragraph in the 2005 v2 preprint. The pinned TrureTuring declaration proves the full equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26830a8b135dfd4d66a587496eb5d9c01d3b2fbe4b2219b9ca9eb8decb051416",
+  "repository": "lean4human/L4H-20261210-084026-CE4E-ClarisseWocjanPermutationCriteriaClassification",
+  "reviewer_operation": "site-review-H-DoUgR1fgldaid5Di39aPUbDdRqYAWEm479kVrrR1g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and both publication languages specify the same size bounds, independent permutation choices, density-state domain, interleaving, forward index rearrangement, trace norm, row-set preimage, simultaneous swap and complement. The clause excerpts cover these ingredients and both directions of the exact classification. Theorem 1 gives the initial row/column equivalences, Theorem 3 adds the input-transpose symmetry, and Section V supplies the conjectured converse. Theorem 3(ii) counts the orbits and the abstract separately poses true independence. The Lean target expresses the complete Definition 1 conjecture.",
+  "source_digest": "f12911ff43c53a3911bea97aafe28df7a1eebb103c6ca27663c7335781843755",
+  "target_id": "proposition"
+}
